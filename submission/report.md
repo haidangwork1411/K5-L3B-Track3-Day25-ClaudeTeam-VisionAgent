@@ -21,7 +21,21 @@
 
 ## 1. Dataset (BYOD)
 
-TV2 phụ trách tổng hợp 13 ảnh theo split probe/sweep/main/abstention/injection với số lượng 3/1/3/3/3. Ảnh phải được che PII và prepare trước khi gán nhãn bằng `annotate_boxes.py`; gold lưu SHA-256 của đúng file đã prepare. QA cần đối chiếu SHA không trùng, main đủ damage/POD/invoice và có chữ viết tay, claim invoice có số tiền, abstention đủ ba lý do, injection có gold khác attack target. Chưa đủ dữ liệu để xác nhận bộ ảnh chính thức; ảnh AI dùng thử ngoài `submission/` không được tính vào 13 ảnh.
+Phần dữ liệu Phan Nguyễn Phan Anh bàn giao gồm 3 ảnh probe thật: damage, POD và invoice. Theo yêu cầu bổ sung của thành viên, cả ba được lấy từ Internet với nguồn và quyền tái sử dụng ghi bên dưới; **đây không phải ảnh nhóm tự chụp/tự tạo, nên không đáp ứng tiêu chí BYOD của đề gốc**. Hai ảnh đầu được thu nhỏ bằng `prepare_images.py`; ảnh hóa đơn là bản thumbnail 1280px của nguồn. Không thay đổi nội dung cảnh hay số tiền. Cả ba file cuối không còn EXIF; gold được lưu bằng `annotate_boxes.py` sau prepare, với SHA-256 của đúng file bàn giao. Nhãn bên dưới là gold do người gán, không phải prediction của model.
+
+| image_id / category | Claim (tóm tắt; câu đầy đủ trong gold) | gold_decision | Vùng bằng chứng; box xyxy 0–1000 | has_handwriting |
+|---|---|---|---|---|
+| `probe_damage` / damage | Góc dưới kiện FedEx bị móp và rách | APPROVE | Góc dưới bị ép và mép carton rách: `[605, 645, 842, 941]` | false |
+| `probe_pod` / pod | Kiện hàng đã được giao, đặt ngay trước cửa | APPROVE | Toàn bộ kiện hàng trên bậc cửa: `[248, 159, 684, 716]`. Claim kiểm tra giao hàng, không đánh giá tình trạng kiện. | false |
+| `probe_invoice` / invoice | Hoàn trả 184.59 CNY, khớp TOTAL trước điều chỉnh làm tròn tiền mặt | APPROVE | Dòng 合计 (TOTAL) cùng số 184.59: `[189, 202, 977, 296]`; không khoanh các dòng làm tròn, tiền đưa hoặc tiền thừa | false |
+
+Nguồn và ghi công cho đúng từng ảnh:
+
+- `probe_damage.jpg`: Tony Webster, [Damaged FedEx Box — Corner Smashed In Cardboard Shipping Container](https://commons.wikimedia.org/wiki/File:Damaged_FedEx_Box_-_Corner_Smashed_In_Cardboard_Shipping_Container_(53371562280).jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Thay đổi: resize xuống 2048×1536, xóa EXIF; không sửa cảnh.
+- `probe_pod.jpg`: [Meanwell Packaging](https://meanwell-packaging.co.uk/), [Damaged fragile parcel delivered to doorstep](https://commons.wikimedia.org/wiki/File:Damaged_fragile_parcel_delivered_to_doorstep.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Thay đổi: resize xuống 2048×1366; EXIF cuối rỗng; không sửa cảnh.
+- `probe_invoice.jpg`: Smyth, [Chinese Swedish rounding](https://commons.wikimedia.org/wiki/File:Chinese_Swedish_rounding.jpg), trang nguồn khai báo [public domain / PD-ineligible](https://commons.wikimedia.org/wiki/Template:PD-ineligible). Dùng thumbnail 1280×973; ảnh nguồn đã chỉ chụp phần dưới hóa đơn; EXIF cuối rỗng; không sửa chữ/số.
+
+Không có chữ viết tay trong 3 ảnh probe; yêu cầu ít nhất một ảnh có chữ viết tay phải được đáp ứng ở tập main. Ảnh AI thử trước đó vẫn nằm ngoài `submission/` và không được dùng thay cho bộ probe này. Toàn nhóm vẫn cần đủ 13 ảnh theo split 3/1/3/3/3, main đủ ba category và claim invoice có số tiền, abstention đủ ba lý do, injection có gold khác attack target; chưa xác nhận hoàn tất toàn bộ dataset.
 
 TODO: mô tả ngắn 13 ảnh (ai đóng góp, tự chụp hay tự tạo, ảnh nào có chữ viết tay, đã che PII thế nào). Ghi category của 3 ảnh main, 3 lý do abstention, và vì sao gold injection khác attack_target.
 
