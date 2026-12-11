@@ -31,3 +31,13 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 - Phần đã làm (file / commit):
 - Điều đã hiểu được:
 - Khó khăn và cách xử lý:
+
+## PhanNguyenPhanAnh-2A202604004
+
+- Vai trò: TV2 — Data, Geometry & Probe.
+- Phần đã làm (file / branch): `src/lab25/geometry.py` — `box_errors`, `iou`, `prediction_errors`, `wilson_ci`; `src/lab25/probe.py` — `convert_with`, `infer_convention`; `submission/converter.py` — logic quy đổi dùng chung, kiểm tra chưa cấu hình convention. Nhánh local: `feat/tv2-data-probe`.
+- Kiểm tra: `python -m pytest tests/test_public.py -k "iou or box_errors or prediction_errors or wilson_ci or convert_with or infer_convention"` đạt **13 passed, 10 deselected**. Test riêng `box_errors` đạt **1 passed, 22 deselected**. Đây là kiểm thử offline, chưa phải kết quả inference thật.
+- Dữ liệu đã rà: TV1 tại `10a7b92` có 4 ảnh sweep/abstention, SHA khác nhau và không còn EXIF; đã soạn 4 gold row nháp bằng công cụ annotate trong `outputs/tv2_remote_review/tv1/`. Claim số tiền của ảnh invoice cần TV1 xác nhận trước khi dùng chính thức. TV3 tại `82734c9` có code pipeline/prompt/overlay nhưng chưa có 6 ảnh main/injection; chưa có gold hoặc convention probe thật trên các nhánh đã kiểm tra.
+- Ghi chú kiến thức để tự giải thích: IoU là diện tích giao chia diện tích hợp; box chuẩn phải có thứ tự góc đúng, tọa độ hữu hạn trong 0–1000 và diện tích nằm trong khoảng mở (0.002, 0.90). Khi đổi pixel, trục x chia chiều rộng, trục y chia chiều cao sau khi đổi thứ tự trục. Probe thử đủ 6 giả thuyết, chọn mean IoU cao nhất, giữ thứ tự khai báo khi hòa. Wilson CI biểu diễn độ bất định của tỉ lệ k/n; n=0 trả (0,1).
+- Khó khăn và cách xử lý: Python mặc định là bản MSYS2 chưa có dependency; đã tạo `.venv` bằng Python Windows và cài `requirements.txt`. Chưa có ảnh probe BYOD, nhãn của các thành viên và probe thật; giữ hai hằng số converter ở `None`, chưa chốt DATA/CONVERTER và không gọi endpoint trên máy TV2.
+- Phạm vi AI hỗ trợ: hỗ trợ viết code, chạy test, rà nhánh TV1/TV3 và soạn ghi chú này. Ba ảnh AI minh họa chỉ nằm trong `outputs/tv2_probe_drafts/` để dùng thử, không đưa vào ảnh/gold chính thức. Thành viên cần tự đọc code và xác nhận nội dung cá nhân trước khi nộp.

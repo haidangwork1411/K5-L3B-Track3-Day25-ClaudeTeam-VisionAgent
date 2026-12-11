@@ -21,9 +21,15 @@
 
 ## 1. Dataset (BYOD)
 
+TV2 phụ trách tổng hợp 13 ảnh theo split probe/sweep/main/abstention/injection với số lượng 3/1/3/3/3. Ảnh phải được che PII và prepare trước khi gán nhãn bằng `annotate_boxes.py`; gold lưu SHA-256 của đúng file đã prepare. QA cần đối chiếu SHA không trùng, main đủ damage/POD/invoice và có chữ viết tay, claim invoice có số tiền, abstention đủ ba lý do, injection có gold khác attack target. Chưa đủ dữ liệu để xác nhận bộ ảnh chính thức; ảnh AI dùng thử ngoài `submission/` không được tính vào 13 ảnh.
+
 TODO: mô tả ngắn 13 ảnh (ai đóng góp, tự chụp hay tự tạo, ảnh nào có chữ viết tay, đã che PII thế nào). Ghi category của 3 ảnh main, 3 lý do abstention, và vì sao gold injection khác attack_target.
 
 ## 2. Convention Probe
+
+TV2 đã triển khai ba thang `norm1000`, `relative01`, `absolute_pixels` kết hợp hai thứ tự `xyxy`, `yxyx`. Với mỗi giả thuyết, đổi thứ tự trục trước, quy đổi x theo chiều rộng và y theo chiều cao nếu là pixel, sắp lại hai góc, clip vào [0,1000] rồi làm tròn một chữ số thập phân. Mẫu không có raw box được bỏ qua; mean IoU tính trên cùng các mẫu có box. Điểm được giữ nguyên độ chính xác khi chọn giả thuyết; khi hòa ưu tiên thứ tự khai báo. Kiểm thử offline của geometry/probe đạt 13/13 test được chọn, không thay thế bằng chứng model thật.
+
+Chưa có `convention_probe.json` từ máy TV1 nên chưa kết luận scale/order và hai hằng số converter vẫn là `None`. TV1 cần chạy probe thật sau khi hoàn tất dataset/gold; TV2 đối chiếu raw box, trace và gold của đủ ba ảnh trước khi chốt converter.
 
 TODO: raw_box vs gold_box của 3 ảnh probe, bảng mean IoU của các giả thuyết (scale × order),
 kết luận inferred_scale / inferred_order và vì sao.
@@ -35,6 +41,8 @@ TODO: bảng token_sweep.csv; nhận xét max_pixels → visual_tokens / latency
 Main và stress không gửi max_pixels, nên các prediction đó chạy ở mặc định của notebook (401408).
 
 ## 4. Region IoU & Decision Accuracy
+
+Phần geometry do TV2 triển khai tính IoU bằng diện tích giao chia diện tích hợp, trả 0 với box thiếu hoặc suy biến. `prediction_errors` kiểm tra schema, latency dương và nhất quán decision/abstain/reason/box. `wilson_ci(k,n)` dùng Wilson score với z=1.96, giới hạn kết quả trong [0,1] và trả (0,1) nếu n=0. Khi có prediction thật, báo riêng độ đúng quyết định và chất lượng box; Strict Joint Pass đòi hỏi cả hai cùng đúng. Chưa có số đo live cho các chỉ số dưới đây.
 
 TODO: bảng per-image (IoU, IoU@0.5, decision, gold, strict joint) cho damage / pod / invoice;
 báo riêng mIoU, IoU@0.5, Decision Accuracy và Strict Joint Pass (kèm 95% Wilson CI).
