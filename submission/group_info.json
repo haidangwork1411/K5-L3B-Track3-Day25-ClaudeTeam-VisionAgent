@@ -1,9 +1,8 @@
 {
-  "group_name": "TODO",
+  "group_name": "ClaudeTeam",
   "members": [
-    {"name": "TODO", "student_id": "TODO", "role": "Infra & Sweep Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Data & Probe Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Core Pipeline Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Stress Test & QA Lead"}
+    {"name": "Tăng Nguyễn Hải Đăng", "student_id": "2A202603916", "role": "Leader / Infra & Sweep"},
+    {"name": "Phan Nguyễn Phan Anh", "student_id": "2A202604004", "role": "Data, Geometry & Probe"},
+    {"name": "Nguyễn Việt Hoàng", "student_id": "2A202604104", "role": "Core Pipeline, Stress & QA"}
   ]
 }
