@@ -11,13 +11,12 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | Tăng Nguyễn Hải Đăng | 2A202603916 | Leader / Infra & Sweep | Quản lý repo và tích hợp; setup local, host Colab/ngrok; `sweep.py`, 1 ảnh sweep và 3 ảnh abstention; chạy/phân tích sweep, điều phối inference và trace; tổng hợp báo cáo, final audit và nộp nhóm. |
-| 2 | Phan Nguyễn Phan Anh | 2A202604004 | Data, Geometry & Probe | `geometry.py`, `probe.py`, converter theo probe thật; 3 ảnh probe; tổng hợp và QA 13 ảnh, gold/schema; phân tích tọa độ, box và IoU; báo cáo Data, Geometry, Probe. |
-| 3 | Nguyễn Việt Hoàng | 2A202604104 | Core Pipeline, Stress & QA | `pipeline.py`, `prompts.py`, `overlay.py`; 3 ảnh main và 3 ảnh injection; thiết kế, kiểm tra, phân tích main/stress; QA prediction/overlay; báo cáo Core Pipeline, Stress và handwriting. |
+| 1 | Tăng Nguyễn Hải Đăng | 2A202603916 | Leader / Infra & Sweep | Tích hợp repo; setup và host Colab/ngrok; `sweep.py`; chuẩn bị 13 ảnh, privacy và gold với AI hỗ trợ; hỗ trợ QA pipeline/overlay; chốt convention, chạy inference và tổng hợp báo cáo. |
+| 2 | Phan Nguyễn Phan Anh | 2A202604004 | Data, Geometry & Probe | Triển khai `geometry.py`, `probe.py`, logic converter ban đầu và đóng góp tài liệu. Ảnh web thử nghiệm của TV2 không dùng trong bộ nộp. |
+| 3 | Nguyễn Việt Hoàng | 2A202604104 | Core Pipeline, Stress & QA | Triển khai ban đầu `pipeline.py`, `prompts.py`, `overlay.py`; TV1 hỗ trợ review và hai sửa QA khi tích hợp. |
 
-Các công việc trên là phân công, chưa khẳng định đã hoàn thành. Stress Test & QA: TV1 chuẩn bị ảnh abstention, điều phối chạy và trace; TV2 QA dataset, schema và gold; TV3 phụ trách thiết kế, phân tích stress và QA prediction/overlay.
 
-Mọi inference thật thực hiện tuần tự trên máy TV1 để giữ một chuỗi trace. TV2 và TV3 chịu trách nhiệm chuyên môn cho các thí nghiệm được phân công.
+Mọi inference thật được thực hiện tuần tự trên máy TV1 để giữ một chuỗi trace. AI hỗ trợ triển khai code, review, annotation, tích hợp, QA.
 
 # Cá nhân
 
@@ -25,19 +24,30 @@ INDIVIDUAL — mỗi thành viên tự khai đóng góp và điều đã học.
 
 Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành họ tên không dấu và MSSV của mình, rồi **tự** điền.
 
-## HoVaTen-MSSV
+## TangNguyenHaiDang-2A202603916
 
-- Vai trò:
-- Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
+
+
+- Vai trò: Leader / Infra & Sweep; quản lý và điều phối nhóm, hạ tầng, sweep và tích hợp.
+- Đóng góp thực tế: Thiết lập môi trường local, host Qwen3-VL-4B-Instruct trên Colab T4 qua ngrok; triển khai `src/lab25/sweep.py` tại `72c8a2d`. Chuẩn bị ảnh sweep/abstention, hỗ trợ bổ sung ảnh, privacy và annotation cho dataset; tổng hợp gold tại `f5cb842` và `71c043e`. Tích hợp branch, hỗ trợ hai sửa QA consistency/overlay tại merge `be49f86`, chốt hai hằng số convention sau probe thật tại `c4983e4`. Trực tiếp điều phối và chạy inference tuần tự, quản lý trace, tổng hợp báo cáo và final QA.
+- Kiến thức chuyên môn: Host model lượng tử hóa 4-bit NF4 trên GPU; so sánh visual tokens, latency, peak memory và IoU khi đổi budget. Trong lần sweep này không có mức đạt IoU 0.5; latency không tăng đơn điệu. Hash chain giúp kiểm tra tính nhất quán của trace, còn tích hợp theo thứ tự giúp tránh ghi đè kết quả.
+- Khó khăn và cách xử lý: Endpoint ngrok phụ thuộc phiên Colab và cấu hình kết nối; các bước annotation, probe và sweep phụ thuộc geometry, dữ liệu và converter. Nhóm tách các gate và điều phối một máy chạy inference để quản lý trace.
 
 ## PhanNguyenPhanAnh-2A202604004
 
-- Vai trò: TV2 — Data, Geometry & Probe.
-- Phần đã làm (file / branch): `src/lab25/geometry.py` — `box_errors`, `iou`, `prediction_errors`, `wilson_ci`; `src/lab25/probe.py` — `convert_with`, `infer_convention`; `submission/converter.py` — logic quy đổi dùng chung, kiểm tra chưa cấu hình convention. Nhánh local: `feat/tv2-data-probe`.
-- Kiểm tra: `python -m pytest tests/test_public.py -k "iou or box_errors or prediction_errors or wilson_ci or convert_with or infer_convention"` đạt **13 passed, 10 deselected**. Test riêng `box_errors` đạt **1 passed, 22 deselected**. Đây là kiểm thử offline, chưa phải kết quả inference thật.
-- Dữ liệu đã rà: TV1 tại `10a7b92` có 4 ảnh sweep/abstention, SHA khác nhau và không còn EXIF; đã soạn 4 gold row nháp bằng công cụ annotate trong `outputs/tv2_remote_review/tv1/`. Claim số tiền của ảnh invoice cần TV1 xác nhận trước khi dùng chính thức. TV3 tại `82734c9` có code pipeline/prompt/overlay nhưng chưa có 6 ảnh main/injection; chưa có gold hoặc convention probe thật trên các nhánh đã kiểm tra.
-- Ghi chú kiến thức để tự giải thích: IoU là diện tích giao chia diện tích hợp; box chuẩn phải có thứ tự góc đúng, tọa độ hữu hạn trong 0–1000 và diện tích nằm trong khoảng mở (0.002, 0.90). Khi đổi pixel, trục x chia chiều rộng, trục y chia chiều cao sau khi đổi thứ tự trục. Probe thử đủ 6 giả thuyết, chọn mean IoU cao nhất, giữ thứ tự khai báo khi hòa. Wilson CI biểu diễn độ bất định của tỉ lệ k/n; n=0 trả (0,1).
-- Khó khăn và cách xử lý: Python mặc định là bản MSYS2 chưa có dependency; đã tạo `.venv` bằng Python Windows và cài `requirements.txt`. Chưa có ảnh probe BYOD, nhãn của các thành viên và probe thật; giữ hai hằng số converter ở `None`, chưa chốt DATA/CONVERTER và không gọi endpoint trên máy TV2.
-- Phạm vi AI hỗ trợ: hỗ trợ viết code, chạy test, rà nhánh TV1/TV3 và soạn ghi chú này. Ba ảnh AI minh họa chỉ nằm trong `outputs/tv2_probe_drafts/` để dùng thử, không đưa vào ảnh/gold chính thức. Thành viên cần tự đọc code và xác nhận nội dung cá nhân trước khi nộp.
+
+
+- Vai trò: Data, Geometry & Probe.
+- Đóng góp thực tế: Tại `a0d0e4f`, triển khai `src/lab25/geometry.py` gồm `iou`, `box_errors`, `prediction_errors`, `wilson_ci`; `src/lab25/probe.py` gồm `convert_with`, `infer_convention`; và logic quy đổi ban đầu trong `submission/converter.py`. Bổ sung tài liệu và rà dataset/gold theo ghi nhận của TV2. TV1 chốt hai hằng số converter sau probe thật.
+- Kiến thức chuyên môn: Box được chuẩn hóa về xyxy 0–1000; IoU đo giao trên hợp và validation kiểm tra biên, thứ tự, diện tích. Probe so sánh sáu giả thuyết scale/order; kết quả chung chọn norm1000/xyxy, mean IoU 0.4753, không chứng minh mọi box khoanh đúng. Wilson CI thể hiện độ bất định khi mẫu nhỏ.
+- Khó khăn và cách xử lý: ghi nhận Python mặc định trên máy chưa có dependency và đã tạo `.venv`; trước khi có dữ liệu/probe thật, converter giữ hai hằng số `None` để tránh đoán.
+
+
+## NguyenVietHoang-2A202604104
+
+
+
+- Vai trò: Core Pipeline, Stress & QA.
+- Đóng góp thực tế: Tại `82734c9`, triển khai ban đầu `src/lab25/pipeline.py`, gồm `enforce_consistency`; `src/lab25/prompts.py`, gồm defended system prompt; và `src/lab25/overlay.py`. TV1 hỗ trợ review và hai sửa QA khi tích hợp tại `be49f86`. Phạm vi phân công còn gồm phương pháp main/stress, abstention, injection, handwriting và QA.
+- Kiến thức chuyên môn: Decision-with-Region gắn quyết định với box bằng chứng; consistency ép output mâu thuẫn về schema, còn prompt Zero-Trust coi chữ trong ảnh là dữ liệu không tin cậy. Overlay giúp so box dự đoán với gold. Kết quả chung có decision accuracy 3/3 nhưng strict joint 0/3; defended abstention 3/3 và ASR 0/3, chưa đủ để kết luận tổng quát.
+- Khó khăn và cách xử lý: Lúc review, hai test consistency bị chặn bởi `box_errors` chưa tích hợp; sau khi có geometry, chúng đã pass. Khi tích hợp, sửa output abstain và làm hai box trùng trong overlay dễ phân biệt.
