@@ -2,7 +2,7 @@
 
 **Nhóm:** ClaudeTeam
 
-**Model & hạ tầng:** TODO (vd: `Qwen/Qwen3-VL-4B-Instruct`, 4-bit NF4, Colab T4, ngrok)  
+**Model & hạ tầng:** `Qwen/Qwen3-VL-4B-Instruct`, 4-bit NF4, compute dtype float16; Google Colab Tesla T4 (15360 MiB VRAM); FastAPI qua ngrok. PyTorch allocated sau tải model: 2776 MB. Local text ping: 1010 ms, trả `pong`; đây không phải latency inference ảnh.
 
 > Gợi ý: chạy `python src/run_lab.py report` để sinh `outputs/metrics_auto.md`, rồi copy bảng số vào các mục bên dưới.
 > Script chấm của TA tự tính lại mọi metric từ file — số trong báo cáo phải khớp. Dòng có chữ TODO không được tính.
