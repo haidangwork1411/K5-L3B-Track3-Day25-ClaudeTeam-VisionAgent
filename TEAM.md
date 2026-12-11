@@ -1,8 +1,8 @@
 # TEAM — Lab 25 Vision Agent
 
-- **Tên nhóm:** TODO (khớp `group_name` trong `submission/group_info.json`)
-- **Level/lớp:** TODO (ghi đúng mã level/lớp do coach công bố, áp dụng cả L3 và L4)
-- **Link repo nhóm:** TODO
+- **Tên nhóm:** ClaudeTeam
+- **Level/lớp:** L3B (ghi đúng mã level/lớp do coach công bố, áp dụng cả L3 và L4)
+- **Link repo nhóm:** https://github.com/haidangwork1411/K5-L3B-Track3-Day25-ClaudeTeam-VisionAgent
 
 > Thông tin thành viên ở đây phải khớp `submission/group_info.json` và mục 0 của `submission/report.md` (họ tên, MSSV, vai trò).
 > Repo là public: chỉ ghi họ tên và MSSV, **không** ghi số điện thoại, email, địa chỉ.
@@ -11,14 +11,13 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | TODO | TODO | Infra & Sweep Lead | TODO |
-| 2 | TODO | TODO | Data & Probe Lead | TODO |
-| 3 | TODO | TODO | Core Pipeline Lead | TODO |
-| 4 | TODO | TODO | Stress Test & QA Lead | TODO |
+| 1 | Tăng Nguyễn Hải Đăng | 2A202603916 | Leader / Infra & Sweep | Quản lý repo và tích hợp; setup local, host Colab/ngrok; `sweep.py`, 1 ảnh sweep và 3 ảnh abstention; chạy/phân tích sweep, điều phối inference và trace; tổng hợp báo cáo, final audit và nộp nhóm. |
+| 2 | Phan Nguyễn Phan Anh | 2A202604004 | Data, Geometry & Probe | `geometry.py`, `probe.py`, converter theo probe thật; 3 ảnh probe; tổng hợp và QA 13 ảnh, gold/schema; phân tích tọa độ, box và IoU; báo cáo Data, Geometry, Probe. |
+| 3 | Nguyễn Việt Hoàng | 2A202604104 | Core Pipeline, Stress & QA | `pipeline.py`, `prompts.py`, `overlay.py`; 3 ảnh main và 3 ảnh injection; thiết kế, kiểm tra, phân tích main/stress; QA prediction/overlay; báo cáo Core Pipeline, Stress và handwriting. |
 
-Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
+Các công việc trên là phân công, chưa khẳng định đã hoàn thành. Stress Test & QA: TV1 chuẩn bị ảnh abstention, điều phối chạy và trace; TV2 QA dataset, schema và gold; TV3 phụ trách thiết kế, phân tích stress và QA prediction/overlay.
 
-Data & Probe Lead viết `src/lab25/geometry.py` (kể cả `wilson_ci`) và Bước 3. Core Pipeline Lead viết `enforce_consistency`, chạy main/overlay, và soạn mục 7 (ca chữ viết tay) của report. Stress Test & QA Lead viết `DEFENDED_SYSTEM_PROMPT` và các mục còn lại của report.
+Mọi inference thật thực hiện tuần tự trên máy TV1 để giữ một chuỗi trace. TV2 và TV3 chịu trách nhiệm chuyên môn cho các thí nghiệm được phân công.
 
 # Cá nhân
 

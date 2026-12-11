@@ -1,6 +1,7 @@
 # Lab 25 — Báo cáo nhóm: Decision-with-Region Evidence (Qwen3-VL-4B host trên Colab T4)
 
-**Nhóm:** TODO (khớp `group_name` trong group_info.json)  
+**Nhóm:** ClaudeTeam
+
 **Model & hạ tầng:** TODO (vd: `Qwen/Qwen3-VL-4B-Instruct`, 4-bit NF4, Colab T4, ngrok)  
 
 > Gợi ý: chạy `python src/run_lab.py report` để sinh `outputs/metrics_auto.md`, rồi copy bảng số vào các mục bên dưới.
@@ -12,10 +13,11 @@
 
 | Thành viên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|
-| TODO | TODO | Infra & Sweep Lead | TODO |
-| TODO | TODO | Data & Probe Lead | TODO |
-| TODO | TODO | Core Pipeline Lead | TODO |
-| TODO | TODO | Stress Test & QA Lead | TODO |
+| Tăng Nguyễn Hải Đăng | 2A202603916 | Leader / Infra & Sweep | Quản lý repo, tích hợp, môi trường và host; sweep, ảnh sweep/abstention; điều phối inference, trace và tổng hợp báo cáo. |
+| Phan Nguyễn Phan Anh | 2A202604004 | Data, Geometry & Probe | Geometry, probe, converter; ảnh probe, tổng hợp và QA dataset/gold/schema; phân tích box, IoU và báo cáo. |
+| Nguyễn Việt Hoàng | 2A202604104 | Core Pipeline, Stress & QA | Pipeline, prompt, overlay; ảnh main/injection; main/stress, QA prediction/overlay và báo cáo, gồm handwriting. |
+
+Đây là phân công công việc; đóng góp thực tế được từng thành viên cập nhật trong `TEAM.md`. Inference thật chạy tuần tự trên máy TV1; TV2 và TV3 chịu trách nhiệm chuyên môn cho thí nghiệm được giao.
 
 ## 1. Dataset (BYOD)
 
